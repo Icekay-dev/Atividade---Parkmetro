@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parquímetro Web</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bowlby One SC -->
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&display=swap" rel="stylesheet">
+
+    <!-- Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- IBM Plex Mono -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="#" class="logo">
+            PARQUÍMETRO<span>WEB</span>
+        </a>
+
+        <div class="system-status">
+            <span class="status-indicator"></span>
+            SISTEMA ONLINE
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <img src="assets/Fundo.jpeg" alt="" class="hero-background">
+
+            <div class="hero-overlay"></div>
+
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    ESTACIONAMENTO RÁPIDO E FACILITADO
+                </p>
+
+                <h1>
+                    PARQUÍMETRO<br>
+                    <span>WEB</span>
+                </h1>
+
+                <p class="hero-description">
+                    Insira o valor desejado e descubra
+                    quanto tempo de estacionamento você pode adquirir.
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 16 16">
+                        <path
+                            d="M8 1a8 8 0 0 1 3.875 15h-7.75A8 8 0 0 1 8 1zm4.53 12.53A6.364 6.364 0 0 0 14.406 9H13V8h1.329a6.346 6.346 0 0 0-.665-2H12V5h1.004a6.372 6.372 0 0 0-3.005-2.089V4h-1V2.671a6.506 6.506 0 0 0-2 0V4h-1V2.911A6.384 6.384 0 0 0 2.994 5h1.004v1H2.334a6.346 6.346 0 0 0-.665 2h1.329v1H1.592c0 1.711.666 3.32 1.876 4.53c.167.167.343.324.524.47h3.006l.571-8h.857l.571 8h3.006c.182-.146.357-.303.524-.47z">
+                        </path>
+                    </svg></span>
+            </div>
+
+        </section>
+
+        <section class="parking-pricing">
+
+            <div class="pricing-header">
+
+                <p class="section-label">
+                    TABELA DE PREÇOS
+                </p>
+
+                <h2>
+                    COMO FUNCIONA
+                </h2>
+
+                <p>
+                    Cada R$ 1,00 inserido garante 30 minutos
+                    de estacionamento. Valores excedentes serão
+                    devolvidos como troco. (máximo de R$ 4,00 - 120 min)
+                </p>
+
+            </div>
+
+
+            <div class="pricing-table">
+
+                <div class="pricing-item">
+
+                    <span class="pricing-value">
+                        R$ 1,00
+                    </span>
+
+                    <span class="pricing-time">
+                        30 MIN
+                    </span>
+
+                </div>
+
+
+                <div class="pricing-item">
+
+                    <span class="pricing-value">
+                        R$ 2,00
+                    </span>
+
+                    <span class="pricing-time">
+                        60 MIN
+                    </span>
+
+                </div>
+
+
+                <div class="pricing-item">
+
+                    <span class="pricing-value">
+                        R$ 3,00
+                    </span>
+
+                    <span class="pricing-time">
+                        90 MIN
+                    </span>
+
+                </div>
+
+
+                <div class="pricing-item">
+
+                    <span class="pricing-value">
+                        R$ 4,00
+                    </span>
+
+                    <span class="pricing-time">
+                        120 MIN
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="pricing-note">
+
+                <span>
+                    !
+                </span>
+
+                <p>
+                    Insira um valor acima da tabela e o excedente
+                    será devolvido automaticamente como troco.
+                </p>
+
+            </div>
+
+        </section>
+        <section class="parking-machine">
+
+            <div class="machine-header">
+
+                <div>
+                    <p class="section-label">
+                        TERMINAL
+                    </p>
+
+                    <h2>
+                        PARQUÍMETRO
+                    </h2>
+                </div>
+
+                <span class="terminal-id">
+                    #001
+                </span>
+
+            </div>
+
+            <div class="parking-display">
+
+                <p class="display-label">
+                    TEMPO DE ESTACIONAMENTO
+                </p>
+
+                <div class="display-time" id="parkingTime">
+                    --:--
+                </div>
+
+                <p class="display-message" id="parkingMessage">
+                    AGUARDANDO PAGAMENTO
+                </p>
+
+            </div>
+
+            <div class="payment-area">
+
+                <label for="paymentValue">
+                    VALOR DO PAGAMENTO
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span>R$</span>
+
+                    <input type="text" id="paymentValue" placeholder="0,00" inputmode="numeric" maxlength="3"
+                        autocomplete="off">
+
+                </div>
+
+
+
+                <button id="calculateButton">
+                    CALCULAR ESTACIONAMENTO
+                </button>
+
+            </div>
+
+            <div class="parking-result">
+
+                <div class="result-item">
+
+                    <span>
+                        VALOR PAGO
+                    </span>
+
+                    <strong id="paidValue">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span>
+                        TEMPO
+                    </span>
+
+                    <strong id="parkingDuration">
+                        -- min
+                    </strong>
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <span>
+                        TROCO
+                    </span>
+
+                    <strong id="changeValue">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="parking-info">
+
+            <div class="info-card">
+
+                <span class="info-number">
+                    01
+                </span>
+
+                <div>
+                    <h3>
+                        INSIRA O VALOR
+                    </h3>
+
+                    <p>
+                        Informe quanto deseja pagar pelo estacionamento.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span class="info-number">
+                    02
+                </span>
+
+                <div>
+                    <h3>
+                        CALCULE O TEMPO
+                    </h3>
+
+                    <p>
+                        O parquímetro calcula automaticamente o tempo adquirido.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span class="info-number">
+                    03
+                </span>
+
+                <div>
+                    <h3>
+                        CONFIRA O TROCO
+                    </h3>
+
+                    <p>
+                        Veja o valor pago, o tempo e o troco da operação.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            PARQUÍMETRO WEB
+        </p>
+
+        <span>
+            SISTEMA DE ESTACIONAMENTO DIGITAL
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
